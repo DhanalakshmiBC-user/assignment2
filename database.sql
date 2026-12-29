@@ -1,0 +1,28 @@
+
+CREATE TABLE students (
+
+    id INT AUTO_INCREMENT PRIMARY KEY,
+
+    name VARCHAR(100) NOT NULL,
+
+    usn VARCHAR(20) NOT NULL UNIQUE,
+
+    email VARCHAR(100) NOT NULL,
+
+    mobile VARCHAR(15) NOT NULL,
+
+    dob DATE NOT NULL,
+
+    gender VARCHAR(10) NOT NULL,
+
+    address TEXT NOT NULL,
+
+    department VARCHAR(50) NOT NULL,
+
+    year_of_study VARCHAR(20) NOT NULL,
+
+    password VARCHAR(255) NOT NULL,
+
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
