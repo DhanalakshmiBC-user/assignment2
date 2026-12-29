@@ -1,140 +1,50 @@
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+$(document).ready(function () {
 
-body {
-    font-family: Arial, sans-serif;
-    background: #eef2f7;
-    padding: 30px 15px;
-}
+    $("#registrationForm").submit(function (event) {
 
-.container {
-    max-width: 650px;
-    margin: auto;
-    background: white;
-    border-radius: 12px;
-    overflow: hidden;
-    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
-}
+        let password = $("#password").val();
+        let confirmPassword = $("#confirmPassword").val();
 
-.header {
-    background: #17365d;
-    color: white;
-    text-align: center;
-    padding: 30px 15px;
-}
+        let mobile = $("input[name='mobile']").val();
 
-.header h1 {
-    font-size: 25px;
-    margin-bottom: 10px;
-}
+        $("#message").text("");
 
-.header p {
-    color: #dce6f1;
-    margin-top: 7px;
-    font-size: 14px;
-}
+        if (password.length < 8) {
+            event.preventDefault();
 
-form {
-    padding: 30px;
-}
+            $("#message").text(
+                "Password must contain at least 8 characters."
+            );
 
-h2 {
-    color: #17365d;
-    font-size: 19px;
-    margin: 20px 0;
-    border-bottom: 2px solid #dce6f1;
-    padding-bottom: 10px;
-}
+            return;
+        }
 
-.form-group {
-    margin-bottom: 18px;
-}
+        if (password !== confirmPassword) {
+            event.preventDefault();
 
-label {
-    display: block;
-    margin-bottom: 8px;
-    color: #333;
-    font-weight: bold;
-}
+            $("#message").text(
+                "Passwords do not match!"
+            );
 
-input, select, textarea {
-    width: 100%;
-    padding: 12px;
-    border: 1px solid #cbd5e1;
-    border-radius: 6px;
-    font-size: 14px;
-    background: #fff;
-}
+            return;
+        }
 
-input:focus, select:focus, textarea:focus {
-    outline: none;
-    border-color: #17365d;
-    box-shadow: 0 0 4px rgba(23,54,93,0.2);
-}
+        if (!/^[0-9]{10}$/.test(mobile)) {
+            event.preventDefault();
 
-textarea {
-    height: 90px;
-    resize: vertical;
-}
+            $("#message").text(
+                "Please enter a valid 10-digit mobile number."
+            );
 
-.buttons {
-    display: flex;
-    gap: 12px;
-    margin-top: 25px;
-}
+            return;
+        }
 
-button {
-    flex: 1;
-    padding: 13px;
-    background: #17365d;
-    color: white;
-    border: none;
-    border-radius: 6px;
-    cursor: pointer;
-    font-size: 15px;
-}
+    });
 
-button:hover {
-    background: #24558b;
-}
+    $("#registrationForm").on("reset", function () {
+        $("#message").text("");
+    });
 
-.reset {
-    background: #64748b;
-}
+});
 
-.reset:hover {
-    background: #475569;
-}
-
-#message {
-    color: #dc2626;
-    margin-top: 10px;
-    font-size: 14px;
-}
-
-.footer {
-    text-align: center;
-    padding: 18px;
-    background: #f8fafc;
-    color: #64748b;
-    font-size: 13px;
-    line-height: 1.8;
-}
-
-@media (max-width: 500px) {
-    form {
-        padding: 20px;
-    }
-
-    .header h1 {
-        font-size: 21px;
-    }
-
-    .buttons {
-        flex-direction: column;
-    }
-}
