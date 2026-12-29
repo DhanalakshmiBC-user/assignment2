@@ -24,6 +24,7 @@
     <form id="registrationForm" action="register.php" method="POST">
 
         <h2>Personal Information</h2>
+        
 
         <div class="form-group">
             <label>Full Name</label>
