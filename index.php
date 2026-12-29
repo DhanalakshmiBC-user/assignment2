@@ -135,7 +135,13 @@
 </div>
 
 <script src="script.js"></script>
+<footer class="student-footer">
+    <p>Designed by: Dhanalakshmi B.C</p>
+    <p>USN: 4YG24CS040</p>
+</footer>
 
+</body>
+</html>
 </body>
 </html>
 
